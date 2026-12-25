@@ -1,0 +1,66 @@
+{
+  "name": "@moodymusic/sdk",
+  "version": "1.1.0",
+  "description": "Official zero-dependency ESM JavaScript & TypeScript SDK for Moody Music Open API, Search v3, Keyset Cursors, OAuth 2.1 PKCE (S256), 10-band DSP EQ + Reverb, QoE Telemetry, and Embed Player control.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./client": {
+      "types": "./src/index.d.ts",
+      "import": "./src/MoodyClient.js",
+      "default": "./src/MoodyClient.js"
+    },
+    "./player": {
+      "types": "./src/index.d.ts",
+      "import": "./src/MoodyPlayer.js",
+      "default": "./src/MoodyPlayer.js"
+    },
+    "./voice": {
+      "types": "./src/index.d.ts",
+      "import": "./src/MoodyVoiceStream.js",
+      "default": "./src/MoodyVoiceStream.js"
+    }
+  },
+  "files": [
+    "src/",
+    "docs/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://labs.moodymusic.xyz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moodymusic-labs/Moody-SDK.git"
+  },
+  "bugs": {
+    "url": "https://github.com/moodymusic-labs/Moody-SDK/issues"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "moody-music",
+    "music-api",
+    "audio-dsp",
+    "equalizer",
+    "oauth-pkce",
+    "embed-player",
+    "typescript",
+    "qoe-telemetry"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,13 +1,16 @@
-﻿# AGENTS.md
+# AGENTS.md
 
-Guidelines for coding agents integrating `@moodymusic/sdk` from official GitHub Releases.
+Guidelines for coding agents working in `@moodymusic/sdk`.
 
-## Integration Pointers
-- Release tarball install: `npm install https://github.com/moodymusic-labs/Moody-SDK/releases/download/v1.0.0/moodymusic-sdk-1.0.0.tgz`
+## Architecture Pointers
+- Client HTTP wrapper & OAuth helpers: [src/MoodyClient.js](src/MoodyClient.js)
+- Voice/Bot audio streaming & FFmpeg EQ helper: [src/MoodyVoiceStream.js](src/MoodyVoiceStream.js)
+- Browser Embed IFrame controller: [src/MoodyPlayer.js](src/MoodyPlayer.js)
+- Unit tests: [tests/sdk.test.js](tests/sdk.test.js)
 - Endpoint & scope contracts: [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
-- Developer Portal & key provisioning: `https://labs.moodymusic.xyz`
 
 ## Rules
-1. Require Node.js >= 18 (`fetch` and `crypto.subtle`) with zero external dependencies.
-2. Isolate browser embed usage (`@moodymusic/sdk/player`) from Discord/server byte-stream helpers (`@moodymusic/sdk/voice`).
-3. Always send `X-Moody-Api-Key` headers for partner requests (`playback:stream` requires Admin `LABS_PARTNER` approval) and reject automatic `3xx` redirects on audio streams.
+1. Keep runtime dependencies zero (`package.json` has zero `dependencies`). Use Node >=18 built-in `fetch` and WebCrypto (`globalThis.crypto.subtle`).
+2. Keep root exports browser-compatible; isolate Node/FFmpeg stream helpers cleanly in `MoodyVoiceStream.js`.
+3. Never follow automatic redirects on stream downloads (`redirect: 'manual'`), and always scrub/never reference internal provider names in public docs or code.
+4. Run `npm test` after every edit and verify all tests pass before committing.
